@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+  <!-- Icon cho iPhone - thêm tay đoạn này -->
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Báo Cáo Kho">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Báo Cáo Tồn Rổ Thùng</title>
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== COLOROS 17 · AQUAMORPHIC ===== */
+:root{
+  color-scheme:light dark;
+  --brand:#00a85a; --brand-2:#34d98f; --brand-ink:#04794a;
+  --bg:#f2f2f7; --card:rgba(255,255,255,.74); --solid:#fff; --edge:rgba(255,255,255,.8);
+  --text:#0e1a14; --muted:#586861; --ter:#8a9790;
+  --fill:rgba(14,26,20,.055); --line:rgba(14,26,20,.08); --focus:rgba(0,122,255,.16);
+  --pos-t:#047a47; --pos-b:rgba(18,183,106,.15); --neg-t:#d92d20; --neg-b:rgba(240,68,56,.13); --zero-t:#586861; --zero-b:rgba(14,26,20,.07);
+  --shadow:0 1px 2px rgba(14,26,20,.04),0 18px 48px rgba(14,26,20,.09);
+  --spring:cubic-bezier(.22,1,.36,1); --bounce:cubic-bezier(.34,1.45,.64,1);
+  --font:'OPPO Sans','OPPOSans','Be Vietnam Pro','Segoe UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --brand:#34e096; --brand-2:#7af0bd; --brand-ink:#6ff2b8;
+  --bg:#060a08; --card:rgba(28,36,32,.64); --solid:#151c18; --edge:rgba(255,255,255,.13);
+  --text:#edf4f0; --muted:#9eaba4; --ter:#6e7b74;
+  --fill:rgba(255,255,255,.07); --line:rgba(255,255,255,.09); --focus:rgba(52,224,150,.2);
+  --pos-t:#5be8a6; --pos-b:rgba(52,224,150,.16); --neg-t:#ff8a80; --neg-b:rgba(255,100,90,.17); --zero-t:#9eaba4; --zero-b:rgba(255,255,255,.08);
+  --shadow:0 20px 56px rgba(0,0,0,.5);
+}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{font-family:var(--font);color:var(--text);min-height:100vh;letter-spacing:-.005em;-webkit-font-smoothing:antialiased;
+  padding:calc(16px + env(safe-area-inset-top,0px)) calc(14px + env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) calc(14px + env(safe-area-inset-left,0px))}
+body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;will-change:transform;
+  background:radial-gradient(38% 34% at 12% 8%,rgba(52,217,143,.34),transparent 70%),radial-gradient(34% 32% at 92% 6%,rgba(86,160,255,.27),transparent 70%),radial-gradient(40% 36% at 70% 100%,rgba(255,196,110,.22),transparent 70%);
+  animation:flow 36s ease-in-out infinite alternate}
+@media (prefers-color-scheme:dark){body::before{opacity:.5}}
+@keyframes flow{to{transform:translate3d(-2%,3%,0) scale(1.06)}}
+@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+
+.container{max-width:720px;margin:0 auto;border-radius:36px;background:var(--card);border:1px solid var(--edge);box-shadow:var(--shadow),inset 0 1px 0 var(--edge);backdrop-filter:saturate(1.8) blur(30px);-webkit-backdrop-filter:saturate(1.8) blur(30px);overflow:hidden;animation:rise .6s var(--spring) both}
+
+.header{padding:26px 24px 18px;background:transparent;color:var(--text)}
+.header h1{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:800;letter-spacing:-.6px;line-height:1.15}
+.mark{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;flex:none;font-size:23px;background:linear-gradient(150deg,#5ac8fa,#007aff 62%,#0062d6);box-shadow:0 8px 20px rgba(0,122,255,.35),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -6px 12px rgba(0,0,0,.08)}
+.header p{font-size:13.5px;color:var(--muted);margin-top:10px}
+.datebar{display:flex;align-items:center;gap:8px;margin-top:16px;padding:5px;border-radius:999px;background:var(--fill)}
+.datebar input[type=date]{flex:1;min-width:0;height:42px;padding:0 14px;border-radius:999px;border:1px solid transparent;background:var(--solid);color:var(--text);font:inherit;font-size:15px;font-weight:700;text-align:center;transition:box-shadow .3s var(--spring),border-color .3s}
+.datebar input[type=date]:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px var(--focus)}
+.icon-btn{width:42px;height:42px;flex:none;border-radius:50%;border:0;background:var(--solid);color:var(--text);font-size:20px;line-height:1;cursor:pointer}
+.today-btn{height:42px;padding:0 18px;flex:none;border-radius:999px;border:0;background:linear-gradient(135deg,var(--brand-2),var(--brand));color:#fff;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;box-shadow:0 8px 18px rgba(0,122,255,.3),inset 0 1px 0 rgba(255,255,255,.45)}
+.icon-btn,.today-btn,.btn{transition:transform .35s var(--spring),box-shadow .35s var(--spring),background-color .25s,filter .25s}
+.icon-btn:active,.today-btn:active,.btn:active{transform:scale(.94)}
+.weekday{font-size:13.5px;font-weight:600;color:var(--muted);margin:12px 6px 0}
+
+.content{padding:4px 18px 24px}
+.table-wrap{overflow-x:auto;border-radius:var(--r,26px);background:var(--fill);padding:4px}
+table{width:100%;border-collapse:separate;border-spacing:0}
+th,td{padding:13px 8px;text-align:center;font-size:15px;border-bottom:1px solid var(--line)}
+tbody tr:last-child td{border-bottom:0}
+th{color:var(--ter);font-size:12.5px;font-weight:700}
+th:first-child,td:first-child{text-align:left;padding-left:14px}
+td:first-child{font-weight:700}
+tfoot td{font-weight:800;border-top:1px solid var(--line);border-bottom:0;font-variant-numeric:tabular-nums}
+td{font-variant-numeric:tabular-nums}
+input[type=number]{width:84px;height:42px;padding:0 8px;border:1px solid transparent;border-radius:999px;font:inherit;font-size:16px;font-weight:700;text-align:center;background:var(--solid);color:var(--text);-moz-appearance:textfield;transition:border-color .3s,box-shadow .3s var(--spring)}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+input[type=number]::placeholder{color:var(--ter);opacity:.7}
+input[type=number]:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px var(--focus)}
+.diff{display:inline-block;min-width:58px;padding:6px 12px;border-radius:999px;font-weight:800;font-size:14px;transition:background .3s,color .3s}
+.diff.pos{color:var(--pos-t);background:var(--pos-b)}
+.diff.neg{color:var(--neg-t);background:var(--neg-b)}
+.diff.zero{color:var(--zero-t);background:var(--zero-b)}
+
+.status{display:flex;align-items:center;gap:10px;margin-top:16px;padding:14px 18px;border-radius:24px;font-size:14.5px;font-weight:700;line-height:1.4;transition:background .3s,color .3s}
+.status.pos{color:var(--pos-t);background:var(--pos-b)}
+.status.neg{color:var(--neg-t);background:var(--neg-b)}
+.status.zero{color:var(--zero-t);background:var(--zero-b)}
+.note{margin:12px 6px 0;font-size:12.5px;color:var(--muted);line-height:1.5}
+
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.btn{min-height:50px;padding:12px 10px;border-radius:999px;border:1px solid transparent;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn-primary{background:linear-gradient(135deg,var(--brand-2),var(--brand));color:#fff;box-shadow:0 10px 22px rgba(0,122,255,.3),inset 0 1px 0 rgba(255,255,255,.45)}
+.btn-line{background:#06c755;color:#fff;box-shadow:0 10px 22px rgba(6,199,85,.28),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn-share{background:var(--fill);color:var(--text)}
+.btn-ghost{background:var(--neg-b);color:var(--neg-t)}
+.saved{text-align:right;font-size:12px;color:var(--ter);margin:12px 6px 0;min-height:16px}
+
+@media (max-width:520px){
+  body{padding-left:calc(10px + env(safe-area-inset-left,0px));padding-right:calc(10px + env(safe-area-inset-right,0px))}
+  .container{border-radius:32px}
+  .header{padding:22px 16px 14px}
+  .header h1{font-size:21px}
+  .content{padding:2px 10px 20px}
+  th,td{padding:11px 3px;font-size:13.5px}
+  th:first-child,td:first-child{padding-left:10px}
+  input[type=number]{width:62px;height:40px;padding:0 4px;font-size:15px}
+  .diff{min-width:46px;font-size:13px;padding:5px 9px}
+  .btn{font-size:13.5px;padding:12px 6px}
+  .today-btn{padding:0 14px}
+}
+@supports (corner-shape:squircle){.container,.mark,.status,.table-wrap{corner-shape:squircle}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== iOS 27 · LIQUID GLASS (lớp ghi đè) ===== */
+:root{
+  color-scheme:light dark;
+  --brand:#007aff; --brand-2:#007aff; --brand-ink:#0062cc; --brand-soft:rgba(0,122,255,.12);
+  --bg:#f2f2f7; --card:#fff; --solid:#fff; --glass:rgba(249,249,252,.72); --pop-bg:rgba(255,255,255,.8); --edge:rgba(255,255,255,.7); --thumb:rgba(255,255,255,.96);
+  --ink:#000; --text:#000; --sec:rgba(60,60,67,.62); --muted:rgba(60,60,67,.62); --ter:rgba(60,60,67,.32);
+  --fill:rgba(118,118,128,.12); --sep:rgba(60,60,67,.14); --line:rgba(60,60,67,.14);
+  --tint:rgba(0,122,255,.12); --hover:rgba(0,122,255,.06); --focus:rgba(0,122,255,.24);
+  --shadow:0 0 0 .5px rgba(0,0,0,.04),0 1px 3px rgba(0,0,0,.04);
+  --pop:0 24px 64px rgba(0,0,0,.2),0 0 0 .5px rgba(0,0,0,.06);
+  --ok-ink:#248a3d; --bad-ink:#d70015; --warn-ink:#b25000; --info-ink:#0062cc; --vio-ink:#8944ab;
+  --ok-bg:rgba(52,199,89,.16); --bad-bg:rgba(255,59,48,.13); --warn-bg:rgba(255,149,0,.17); --info-bg:rgba(0,122,255,.12); --vio-bg:rgba(175,82,222,.13);
+  --pos-t:#248a3d; --pos-b:rgba(52,199,89,.16); --neg-t:#d70015; --neg-b:rgba(255,59,48,.13); --zero-t:rgba(60,60,67,.62); --zero-b:rgba(118,118,128,.12);
+  --success:#34c759; --danger:#ff3b30; --warning:#ff9500; --info:#007aff;
+  --r-xl:26px; --r-lg:22px; --r-md:18px; --r-sm:12px;
+  --font:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Be Vietnam Pro','Segoe UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --brand:#0a84ff; --brand-2:#0a84ff; --brand-ink:#64a8ff; --brand-soft:rgba(10,132,255,.2);
+  --bg:#000; --card:#1c1c1e; --solid:#1c1c1e; --glass:rgba(30,30,32,.7); --pop-bg:rgba(44,44,46,.82); --edge:rgba(255,255,255,.14); --thumb:rgba(99,99,102,.6);
+  --ink:#fff; --text:#fff; --sec:rgba(235,235,245,.6); --muted:rgba(235,235,245,.6); --ter:rgba(235,235,245,.3);
+  --fill:rgba(118,118,128,.24); --sep:rgba(84,84,88,.65); --line:rgba(84,84,88,.65);
+  --tint:rgba(10,132,255,.22); --hover:rgba(10,132,255,.12); --focus:rgba(10,132,255,.35);
+  --shadow:none; --pop:0 28px 80px rgba(0,0,0,.65),0 0 0 .5px rgba(255,255,255,.08);
+  --ok-ink:#30d158; --bad-ink:#ff6961; --warn-ink:#ff9f0a; --info-ink:#64a8ff; --vio-ink:#bf5af2;
+  --ok-bg:rgba(48,209,88,.18); --bad-bg:rgba(255,69,58,.2); --warn-bg:rgba(255,159,10,.2); --info-bg:rgba(10,132,255,.2); --vio-bg:rgba(191,90,242,.2);
+  --pos-t:#30d158; --pos-b:rgba(48,209,88,.18); --neg-t:#ff6961; --neg-b:rgba(255,69,58,.2); --zero-t:rgba(235,235,245,.6); --zero-b:rgba(118,118,128,.24);
+}}
+body::before{display:none}
+body,body.bg-gray-100{font-family:var(--font);letter-spacing:0}
+#splash{background:var(--bg)}
+.brand-mark,.mark{background:linear-gradient(160deg,#5ac8fa,#007aff 60%,#0062d6)}
+/* Kính chỉ ở thanh điều hướng, popover, sheet */
+.app-header{background:var(--glass);border-bottom:.5px solid var(--sep)}
+.tab-segment{background:var(--glass);border:.5px solid var(--edge);box-shadow:0 6px 24px rgba(0,0,0,.1),inset 0 1px 0 var(--edge)}
+.tab-thumb{background:var(--thumb);box-shadow:0 2px 10px rgba(0,0,0,.14),inset 0 0 0 .5px rgba(0,0,0,.05)}
+.tab-btn.tab-active{color:var(--brand)}
+.tab-segment:not(.has-thumb) .tab-btn.tab-active{background:var(--thumb)}
+.btn-outline{background:var(--glass);border-color:var(--edge);box-shadow:none}
+/* Thẻ phẳng kiểu grouped list */
+body .bg-white.rounded-lg,.kpi-card,.empty-card{background:var(--card);border:0;box-shadow:var(--shadow);backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:var(--r-lg)}
+#storeOverview>div[style*="overflow"]{background:var(--card) !important;border:0 !important;box-shadow:var(--shadow) !important;backdrop-filter:none !important;border-radius:var(--r-lg) !important}
+#tab-dashboard>div.mb-3{border-color:transparent !important;backdrop-filter:none;border-radius:var(--r-md) !important}
+.btn-primary,.today-btn,body .preset-btn.active,body .hour-preset.bg-blue-600,body button.bg-green-600,.btn-share-img,.btn-line{box-shadow:none}
+.btn-primary,.today-btn{background:var(--brand)}
+#emptyState .btn-primary{background:var(--brand) !important;box-shadow:none !important}
+body th{font-weight:600;letter-spacing:0}
+.status-badge{font-weight:700}
+.dt-hero{background:var(--tint)}
+#detailModal,#sheetPickerModal{background:rgba(0,0,0,.3);backdrop-filter:none;-webkit-backdrop-filter:none}
+#detailModal>div,#sheetPickerModal>div{border-width:.5px;border-radius:34px;animation:sheetIn .5s var(--spring) both}
+@keyframes sheetIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+@media (max-width:768px){
+  #detailModal>div{border-radius:34px 34px 0 0;animation-name:sheetUp}
+  .tab-segment{box-shadow:0 10px 36px rgba(0,0,0,.2),inset 0 1px 0 var(--edge)}
+}
+/* ---- app Tồn rổ thùng ---- */
+.container{background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;overflow:visible}
+.header{padding:18px 6px 8px}
+.header h1{font-size:32px;font-weight:700;letter-spacing:.2px}
+.mark{width:40px;height:40px;border-radius:13px;font-size:20px}
+.content{padding:8px 0 24px}
+.table-wrap{background:var(--solid);padding:0;border-radius:var(--r-lg);box-shadow:var(--shadow)}
+.status{border-radius:var(--r-md)}
+.btn-share{background:var(--fill)}
+@media (max-width:520px){.header{padding:14px 4px 6px}.header h1{font-size:28px}.content{padding:6px 0 20px}.container{border-radius:0}}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1><span class="mark" aria-hidden="true">📦</span>Báo Cáo Tồn Rổ Thùng</h1>
+    <p>Đối chiếu tồn thực tế và tồn trên app</p>
+    <div class="datebar">
+      <button class="icon-btn" id="prev" aria-label="Ngày trước">‹</button>
+      <input type="date" id="date" aria-label="Chọn ngày">
+      <button class="icon-btn" id="next" aria-label="Ngày sau">›</button>
+      <button class="today-btn" id="today">Hôm nay</button>
+    </div>
+    <div class="weekday" id="weekday"></div>
+  </div>
+
+  <div class="content">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Loại</th><th>Thực tế</th><th>Tồn app</th><th>Chênh lệch</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Thùng Xanh Fresh</td>
+            <td><input type="number" inputmode="numeric" class="actual" data-row="0" placeholder="0"></td>
+            <td><input type="number" inputmode="numeric" class="app" data-row="0" placeholder="0"></td>
+            <td><span class="diff zero" id="diff-0">0</span></td>
+          </tr>
+          <tr>
+            <td>Thùng Xanh FMCG</td>
+            <td><input type="number" inputmode="numeric" class="actual" data-row="1" placeholder="0"></td>
+            <td><input type="number" inputmode="numeric" class="app" data-row="1" placeholder="0"></td>
+            <td><span class="diff zero" id="diff-1">0</span></td>
+          </tr>
+          <tr>
+            <td>Rổ Đen</td>
+            <td><input type="number" inputmode="numeric" class="actual" data-row="2" placeholder="0"></td>
+            <td><input type="number" inputmode="numeric" class="app" data-row="2" placeholder="0"></td>
+            <td><span class="diff zero" id="diff-2">0</span></td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td>Tổng</td>
+            <td id="tot-actual">0</td>
+            <td id="tot-app">0</td>
+            <td><span class="diff zero" id="tot-diff">0</span></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="status zero" id="status"></div>
+    <div class="note">Chênh lệch = Tồn thực tế − Tồn app. Dữ liệu tự lưu theo từng ngày.</div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="copyBtn">📋 Copy</button>
+      <button class="btn btn-line" id="lineBtn">🟢 Gửi LINE</button>
+      <button class="btn btn-share" id="shareBtn">💬 Chia sẻ khác</button>
+      <button class="btn btn-ghost" id="resetBtn">🗑 Xóa</button>
+    </div>
+    <div class="saved" id="saved"></div>
+  </div>
+</div>
+
+<script>
+  const names = ['Thùng Xanh Fresh', 'Thùng Xanh FMCG', 'Rổ Đen'];
+  const dateInput = document.getElementById('date');
+  const actualEls = [0, 1, 2].map(i => document.querySelector(`.actual[data-row="${i}"]`));
+  const appEls = [0, 1, 2].map(i => document.querySelector(`.app[data-row="${i}"]`));
+  const weekdays = ['Chủ nhật', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy'];
+
+  function store(fn) { try { return fn(); } catch (e) { return null; } }
+  const num = el => parseInt(el.value) || 0;
+  const sign = n => (n > 0 ? '+' + n : String(n));
+  const cls = n => (n > 0 ? 'pos' : n < 0 ? 'neg' : 'zero');
+
+  function toISO(d) {
+    const l = new Date(d.getTime() - d.getTimezoneOffset() * 60000);
+    return l.toISOString().split('T')[0];
+  }
+  const getToday = () => toISO(new Date());
+  function formatDateVN(iso) { const [y, m, d] = iso.split('-'); return `${d}/${m}/${y}`; }
+  function shiftDate(days) {
+    const d = new Date(dateInput.value + 'T00:00:00');
+    d.setDate(d.getDate() + days);
+    dateInput.value = toISO(d);
+    loadDataForDate(dateInput.value);
+  }
+
+  function setDiff(el, n) { el.textContent = sign(n); el.className = 'diff ' + cls(n); }
+
+  function update() {
+    let ta = 0, tp = 0;
+    for (let i = 0; i < 3; i++) {
+      const a = num(actualEls[i]), p = num(appEls[i]);
+      ta += a; tp += p;
+      setDiff(document.getElementById(`diff-${i}`), a - p);
+    }
+    const td = ta - tp;
+    document.getElementById('tot-actual').textContent = ta;
+    document.getElementById('tot-app').textContent = tp;
+    setDiff(document.getElementById('tot-diff'), td);
+    const st = document.getElementById('status');
+    st.className = 'status ' + cls(td);
+    st.textContent = td === 0 ? '✅ Tồn thực tế khớp với tồn app'
+      : td > 0 ? `⬆️ Thực tế nhiều hơn app ${td} đơn vị`
+      : `⚠️ Thực tế thiếu ${Math.abs(td)} đơn vị so với app`;
+    const d = new Date(dateInput.value + 'T00:00:00');
+    document.getElementById('weekday').textContent = isNaN(d) ? '' : weekdays[d.getDay()] + ', ' + formatDateVN(dateInput.value);
+  }
+
+  function loadDataForDate(dateStr) {
+    for (let i = 0; i < 3; i++) {
+      const a = store(() => localStorage.getItem(`actual-${i}-${dateStr}`));
+      const p = store(() => localStorage.getItem(`app-${i}-${dateStr}`));
+      actualEls[i].value = a !== null && a !== undefined ? a : '';
+      appEls[i].value = p !== null && p !== undefined ? p : '';
+    }
+    document.getElementById('saved').textContent = '';
+    update();
+  }
+
+  function saveDataForDate() {
+    const dateStr = dateInput.value;
+    for (let i = 0; i < 3; i++) {
+      store(() => localStorage.setItem(`actual-${i}-${dateStr}`, actualEls[i].value));
+      store(() => localStorage.setItem(`app-${i}-${dateStr}`, appEls[i].value));
+    }
+    const t = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+    document.getElementById('saved').textContent = 'Đã lưu lúc ' + t;
+  }
+
+  function buildReport() {
+    const a = actualEls.map(num), p = appEls.map(num);
+    let t = `Bc tồn rổ thùng ngày ${formatDateVN(dateInput.value)}\n\n➡️ Tồn Thực Tế\n`;
+    t += names.map((n, i) => `- ${n}: ${a[i]}`).join('\n') + '\n\n';
+    t += `➡️ Tồn App\n` + names.map((n, i) => `- ${n}: ${p[i]}`).join('\n') + '\n\n';
+    t += `➡️ Chênh Lệch\n` + names.map((n, i) => `- ${n}: ${sign(a[i] - p[i])}`).join('\n') + '\n';
+    return t;
+  }
+
+  function copyReport() {
+    const text = buildReport();
+    const btn = document.getElementById('copyBtn');
+    const orig = '📋 Copy';
+    const done = () => {
+      btn.textContent = '✅ Đã copy!';
+      setTimeout(() => (btn.textContent = orig), 1500);
+    };
+    const fallback = () => {
+      const ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta);
+      done();
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else fallback();
+  }
+
+  // HÀM GỬI QUA LINE TRỰC TIẾP
+  function shareLine() {
+    const text = buildReport();
+    // Mã hóa nội dung để đưa vào URL
+    const encodedText = encodeURIComponent(text);
+    const lineUrl = `https://line.me/R/msg/text/?${encodedText}`;
+    // Mở ứng dụng LINE
+    window.open(lineUrl, '_blank');
+  }
+
+  // HÀM CHIA SẺ QUA ỨNG DỤNG KHÁC (Zalo, Telegram, Messenger...)
+  async function shareReport() {
+    const text = buildReport();
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: 'Báo cáo tồn rổ thùng',
+          text: text
+        });
+      } catch (err) {
+        console.log('Lỗi hoặc người dùng hủy chia sẻ:', err);
+      }
+    } else {
+      alert('Trình duyệt của bạn không hỗ trợ chia sẻ trực tiếp. Vui lòng dùng nút "Copy" nhé!');
+    }
+  }
+
+  function resetData() {
+    if (!confirm('Bạn có chắc muốn xóa dữ liệu của ngày này?')) return;
+    const dateStr = dateInput.value;
+    for (let i = 0; i < 3; i++) {
+      store(() => localStorage.removeItem(`actual-${i}-${dateStr}`));
+      store(() => localStorage.removeItem(`app-${i}-${dateStr}`));
+    }
+    loadDataForDate(dateStr);
+  }
+
+  // Khởi tạo
+  dateInput.value = getToday();
+  loadDataForDate(dateInput.value);
+
+  document.querySelectorAll('input[type="number"]').forEach(inp =>
+    inp.addEventListener('input', () => { update(); saveDataForDate(); })
+  );
+  dateInput.addEventListener('change', () => loadDataForDate(dateInput.value));
+  document.getElementById('prev').addEventListener('click', () => shiftDate(-1));
+  document.getElementById('next').addEventListener('click', () => shiftDate(1));
+  document.getElementById('today').addEventListener('click', () => { dateInput.value = getToday(); loadDataForDate(dateInput.value); });
+  document.getElementById('copyBtn').addEventListener('click', copyReport);
+  document.getElementById('lineBtn').addEventListener('click', shareLine); // Gắn sự kiện nút LINE
+  document.getElementById('shareBtn').addEventListener('click', shareReport);
+  document.getElementById('resetBtn').addEventListener('click', resetData);
+
+  // Tự chuyển sang ngày mới sau 0h (nếu đang xem ngày hôm qua)
+  let lastToday = getToday();
+  setInterval(() => {
+    const now = getToday();
+    if (now !== lastToday) {
+      if (dateInput.value === lastToday) { dateInput.value = now; loadDataForDate(now); }
+      lastToday = now;
+    }
+  }, 60000);
+</script>
+</body>
+</html>
